@@ -88,7 +88,7 @@ Ein Speichern behält jeden Kommentar, die Schlüsselreihenfolge, den Leerraum u
 Was es tut:
 
 • Zeigt das Dokument als Baum, für jeden TOML-Typ eine eigene Darstellung, mit dem Quelltext daneben und hervorgehobener Zeile, in der Sie gerade arbeiten.
-• Bearbeitet Werte nach ihrer Art — alle elf, die vier Datums- und Zeitformen auseinandergehalten — und wandelt einen Wert in eine andere Art um, wo er sich als diese lesen lässt.
+• Bearbeitet Werte nach ihrer Art (alle elf, die vier Datums- und Zeitformen auseinandergehalten) und wandelt einen Wert in eine andere Art um, wo er sich als diese lesen lässt.
 • Fügt Schlüssel, Tabellen, Inline-Tabellen und Listen hinzu, benennt sie um, wandelt sie um und entfernt sie.
 • Bearbeitet Kommentare überall, wo TOML einen zulässt: über einem Schlüssel, neben einem Wert oder am Ende der Datei.
 • Rückgängig und Wiederholen, ein Schritt je bearbeiteter Zeile.
@@ -106,17 +106,17 @@ Open Source, MIT-lizenziert: github.com/excelano/flyleaf
 [locales."de-de".apple]
 name = "Tommy Flyleaf"
 subtitle = "TOML-Editor, nur Ihre Änderung"
-promotional-text = "TOML-Datei als Baum öffnen, einen Wert ändern, speichern. Jeder Kommentar und jede Zeile, die Sie nicht anfassen, kommt unverändert zurück. Nichts verlässt Ihren Mac."
+promotional-text = "Eine TOML-Datei als Baum öffnen und jeden Wert nach seiner Art bearbeiten: Sie arbeiten mit den Werten, der Editor hält die Syntax richtig. Nichts verlässt Ihren Mac."
 keywords = "TOML,Editor,Konfiguration,Config,Cargo.toml,pyproject.toml,Entwickler,Einstellungen,verlustfrei"
 
 [locales."de-de".microsoft]
 name = "Tommy Flyleaf"
 short-description = """
-Eine TOML-Datei als Baum bearbeiten, jeden Wert nach seiner Art, und sie so speichern, dass Kommentare, Schlüsselreihenfolge und Formatierung von allem, was Sie nicht bearbeitet haben, erhalten bleiben.
+Eine TOML-Datei als Baum bearbeiten, jeden Wert nach seiner Art, sodass Sie mit den Werten arbeiten und der Editor die Syntax richtig hält.
 """
 features = [
   "Zeigt das Dokument als Baum, für jeden TOML-Typ eine eigene Darstellung, mit dem Quelltext daneben und hervorgehobener Zeile, in der Sie gerade arbeiten.",
-  "Bearbeitet Werte nach ihrer Art — alle elf, die vier Datums- und Zeitformen auseinandergehalten — und wandelt einen Wert in eine andere Art um, wo er sich als diese lesen lässt.",
+  "Bearbeitet Werte nach ihrer Art (alle elf, die vier Datums- und Zeitformen auseinandergehalten) und wandelt einen Wert in eine andere Art um, wo er sich als diese lesen lässt.",
   "Fügt Schlüssel, Tabellen, Inline-Tabellen und Listen hinzu, benennt, wandelt und entfernt sie und bearbeitet Kommentare, wo TOML einen zulässt. Rückgängig und Wiederholen, ein Schritt je Zeile.",
   "Was Sie nicht bearbeitet haben, überlebt das Speichern: Kommentare, Schlüsselreihenfolge, Leerraum, Anführungszeichen. TOML 1.1.0; jeder gültige toml-test-Fall bleibt Byte für Byte gleich.",
   "Speichert atomar: die neue Datei ersetzt die alte in einem Schritt. Eine Unterbrechung hinterlässt die alte oder die neue Datei, nie halb beides. Schreibgeschützte Dateien werden abgelehnt.",
@@ -144,7 +144,7 @@ A save keeps every comment, the key order, the whitespace and the quoting of eve
 What it does:
 
 • Shows the document as a tree, one renderer per TOML type, with the source beside it and the row you are working in lit up.
-• Edits values by kind — all eleven of them, the four datetime shapes told apart — and converts a value to another kind where it reads as the target.
+• Edits values by kind (all eleven of them, the four datetime shapes told apart) and converts a value to another kind where it reads as the target.
 • Adds, renames, converts and removes keys, tables, inline tables and arrays.
 • Edits comments wherever TOML allows one: above a key, beside a value, or at the end of the file.
 • Undo and redo, one step per row worked in.
@@ -162,21 +162,21 @@ Open source, MIT licensed: github.com/excelano/flyleaf
 [locales."en-us".apple]
 name = "Tommy Flyleaf"
 subtitle = "TOML editor, one edit deep"
-promotional-text = "Open a TOML file as a tree, change one value, and save. Every comment, key and line you did not touch comes back exactly as it was. Nothing leaves your Mac."
+promotional-text = "Open a TOML file as a tree and edit each value by its kind: you work with the values, and the editor keeps the syntax right. Nothing leaves your Mac."
 keywords = "TOML,editor,config,configuration,Cargo.toml,pyproject.toml,developer,settings,round-trip"
 
 [locales."en-us".microsoft]
 name = "Tommy Flyleaf"
 short-description = """
-Edit a TOML file as a tree, every value by its kind, and save it with the comments, key order and formatting of everything you did not edit kept.
+Edit a TOML file as a tree, every value by its kind, so you work with the values and the editor keeps the syntax right.
 """
 features = [
   "Shows the document as a tree, one renderer per TOML type, with the source beside it and the row you are working in lit up.",
-  "Edits values by kind — all eleven of them, the four datetime shapes told apart — and converts a value to another kind where it reads as the target.",
+  "Edits values by kind (all eleven of them, the four datetime shapes told apart) and converts a value to another kind where it reads as the target.",
   "Adds, renames, converts and removes keys, tables, inline tables and arrays.",
   "Edits comments wherever TOML allows one: above a key, beside a value, or at the end of the file.",
   "Undo and redo, one step per row worked in.",
-  "Saves atomically. The file is written beside the original and renamed over it in one step, so an interruption leaves the old file or the new one, never half of each. A read-only file is refused rather",
+  "Saves atomically: the new file replaces the old in one step, so an interruption leaves the old file or the new one, never half of each. A read-only file is refused rather than replaced.",
 ]
 keywords = [
   "TOML",
