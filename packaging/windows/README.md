@@ -23,7 +23,7 @@ Open With entry.
 **The `UserChoice` key is deleted by name, not with the tree above it.**
 Removing `FileExts\<ext>` whole does not work: Explorer writes a *Deny SetValue* rule on `UserChoice` so no
 application can quietly take an extension over, and every delete that opens the
-key for writing — `.NET`'s `DeleteSubKeyTree`, `reg delete` — fails on it.
+key for writing (`.NET`'s `DeleteSubKeyTree`, `reg delete`) fails on it.
 Unelevated, `reg delete` says *Access is denied* and `DeleteSubKeyTree` reads
 the same failure as the key being missing and returns quietly. Deleting the
 name from the parent works, because that needs only DELETE and the rule beside
