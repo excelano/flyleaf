@@ -1,3 +1,14 @@
+flyleaf (0.2.9) unstable; urgency=medium
+
+  * A float opens as it is written, so nan stays nan and the file is not marked edited
+  * Name the release apps instead of ship and windows.yml
+  * Store listing: the Microsoft Store's support info is the account's contact details
+  * Store listing: the support URL is excelano.com/support with the app and store filled in
+  * Screenshot scripts drop the generated-by-ship line
+  * Packaging docs describe the certification baseline, the Mac type registration and the store notes as standing facts, and the take-shots scripts without a generator; CLAUDE.md reads the toolchain floor from Cargo.toml; attribution headers
+
+ -- David M. Anderson <david.anderson@excelano.com>  Tue, 08 Dec 2026 14:10:57 -0600
+
 flyleaf (0.2.8) unstable; urgency=medium
 
   * tests: show the value on failure where clippy now asks
