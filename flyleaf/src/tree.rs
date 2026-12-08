@@ -901,11 +901,23 @@ fn scalar(
             focused = response.has_focus();
             response.changed().then(|| Value::from(n))
         }
+        // Text rather than a `DragValue`, which clamps `nan` to `inf` and
+        // rounds what it shows; the writer's spelling stays until it is edited.
         Value::Float(f) => {
-            let mut x = *f.value();
-            let response = ui.add_enabled(editable, egui::DragValue::new(&mut x).speed(0.1));
-            focused = response.has_focus();
-            response.changed().then(|| Value::from(x))
+            let current = f.display_repr();
+            let field = buffered_text(ui, id, &current, editable);
+            focused = field.focused;
+            match parse_float(field.text.trim()) {
+                Some(parsed) if field.changed => Some(parsed),
+                Some(_) => None,
+                None => {
+                    ui.label(
+                        egui::RichText::new(tr("not a number; not saved"))
+                            .color(ui.visuals().error_fg_color),
+                    );
+                    None
+                }
+            }
         }
         Value::Boolean(b) => {
             let mut shown = *b.value();
@@ -1021,6 +1033,16 @@ fn parse_datetime(text: &str) -> Option<Datetime> {
     }
 
     format!("{head}0{hour}:{rest}").parse::<Datetime>().ok()
+}
+
+/// Read a float as TOML spells one, keeping that spelling. A whole number has
+/// one reading in a float's field, so `2` is taken as `2.0`.
+fn parse_float(text: &str) -> Option<Value> {
+    match text.parse::<Value>().ok()? {
+        float @ Value::Float(_) => Some(float),
+        whole @ Value::Integer(_) => convert(&whole, Kind::Float),
+        _ => None,
+    }
 }
 
 /// A text field whose in-progress contents survive between frames.
@@ -1673,6 +1695,40 @@ id = 2
         egui::__run_test_ui(|ui| {
             render(ui, &mut doc, &());
         });
+    }
+
+    /// Catches a float field that rewrites what it is shown: a `nan` opening
+    /// as `inf`, or a writer's underscores and exponent lost, before anybody
+    /// has touched the row.
+    #[test]
+    fn drawing_a_float_leaves_it_as_written() {
+        let written = "a = nan  # beside\nb = 1_234.5\nc = 6.022e23\nd = -inf\n";
+        let mut doc: DocumentMut = written.parse().expect("valid TOML");
+        for _ in 0..2 {
+            egui::__run_test_ui(|ui| {
+                render(ui, &mut doc, &());
+            });
+        }
+        assert_eq!(doc.to_string(), written);
+    }
+
+    /// Catches a float field that saves something other than what was typed:
+    /// a spelling normalised away, a whole number refused, or text that is not
+    /// a float taken as one.
+    #[test]
+    fn a_typed_float_is_saved_as_typed() {
+        let read = |s: &str| super::parse_float(s).map(|v| v.to_string());
+
+        assert_eq!(read("nan").as_deref(), Some("nan"));
+        assert_eq!(read("-inf").as_deref(), Some("-inf"));
+        assert_eq!(read("1_000.5").as_deref(), Some("1_000.5"));
+        assert_eq!(read("6.022e23").as_deref(), Some("6.022e23"));
+        assert_eq!(read("2").as_deref(), Some("2.0"));
+
+        assert_eq!(read("true"), None);
+        assert_eq!(read("\"1.5\""), None);
+        assert_eq!(read("1.5.2"), None);
+        assert_eq!(read(""), None);
     }
 
     /// TOML wants two digits in an hour. A field a person types into should

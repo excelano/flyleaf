@@ -103,12 +103,13 @@ a focused field cannot answer with its own undo, and calls
 `flyleaf::forget_typing` first, because a key field commits its buffer on blur
 and would otherwise rename the row back.
 
-**An integer and a float are drawn with `egui::DragValue`.** For a float that
-costs fidelity: `DragValue` clamps what it is handed, which turns a `nan` into
-an `inf` and reports the clamp as an edit, and it rounds what it shows. Issue
-#10 tracks drawing a float as text through `buffered_text`, the way a datetime
-is, parsed when it is committed and left alone otherwise, so the writer's
-spelling survives until it is edited.
+**An integer is drawn with `egui::DragValue`; a float is drawn as text.**
+`DragValue` clamps what it is handed, which turns a `nan` into an `inf` and
+reports the clamp as an edit, and it rounds what it shows. So a float goes
+through `buffered_text`, the way a datetime does: it shows the writer's
+spelling, is parsed as TOML when it is typed into and left alone otherwise, and
+a whole number typed into it is taken as that number as a float. Text that is
+not a float is refused beside the field and not saved.
 
 **A field commits what was typed, not what it shows**, because egui takes focus
 away on Escape at the start of a frame and a field left that way would reseed

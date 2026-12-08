@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: flyleaf\n"
 "Report-Msgid-Bugs-To: https://github.com/excelano/flyleaf/issues\n"
-"POT-Creation-Date: 2026-09-09 10:25-0500\n"
+"POT-Creation-Date: 2026-12-08 13:57-0600\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -112,86 +112,90 @@ msgstr ""
 msgid "Open a file, or start with one: flyleaf path/to/file.toml"
 msgstr ""
 
-#: flyleaf/src/tree.rs:227
+#: flyleaf/src/tree.rs:300 flyleaf/src/tree.rs:1619
 msgid "add a comment at the end"
 msgstr ""
 
-#: flyleaf/src/tree.rs:253
+#: flyleaf/src/tree.rs:326
 msgid "text"
 msgstr ""
 
-#: flyleaf/src/tree.rs:254
+#: flyleaf/src/tree.rs:327
 msgid "integer"
 msgstr ""
 
-#: flyleaf/src/tree.rs:255
+#: flyleaf/src/tree.rs:328
 msgid "float"
 msgstr ""
 
-#: flyleaf/src/tree.rs:256
+#: flyleaf/src/tree.rs:329
 msgid "boolean"
 msgstr ""
 
-#: flyleaf/src/tree.rs:257
+#: flyleaf/src/tree.rs:330
 msgid "offset date-time"
 msgstr ""
 
-#: flyleaf/src/tree.rs:258
+#: flyleaf/src/tree.rs:331
 msgid "local date-time"
 msgstr ""
 
-#: flyleaf/src/tree.rs:259
+#: flyleaf/src/tree.rs:332
 msgid "local date"
 msgstr ""
 
-#: flyleaf/src/tree.rs:260
+#: flyleaf/src/tree.rs:333
 msgid "local time"
 msgstr ""
 
-#: flyleaf/src/tree.rs:261 flyleaf/src/tree.rs:399 flyleaf/src/tree.rs:511
+#: flyleaf/src/tree.rs:334 flyleaf/src/tree.rs:474 flyleaf/src/tree.rs:591
 msgid "array"
 msgstr ""
 
-#: flyleaf/src/tree.rs:262 flyleaf/src/tree.rs:393 flyleaf/src/tree.rs:505
+#: flyleaf/src/tree.rs:335 flyleaf/src/tree.rs:468 flyleaf/src/tree.rs:585
 msgid "inline table"
 msgstr ""
 
-#: flyleaf/src/tree.rs:263 flyleaf/src/tree.rs:316
+#: flyleaf/src/tree.rs:336 flyleaf/src/tree.rs:391
 msgid "table"
 msgstr ""
 
-#: flyleaf/src/tree.rs:335
+#: flyleaf/src/tree.rs:410
 msgid "array of tables"
 msgstr ""
 
-#: flyleaf/src/tree.rs:458 flyleaf/src/tree.rs:1278
+#: flyleaf/src/tree.rs:534 flyleaf/src/tree.rs:1382 flyleaf/src/tree.rs:1617
 msgid "Add"
 msgstr ""
 
-#: flyleaf/src/tree.rs:495
+#: flyleaf/src/tree.rs:576
 msgid "Remove this element"
 msgstr ""
 
-#: flyleaf/src/tree.rs:773
+#: flyleaf/src/tree.rs:855
 msgid "Add comment above"
 msgstr ""
 
-#: flyleaf/src/tree.rs:777
+#: flyleaf/src/tree.rs:859
 msgid "Add comment beside"
 msgstr ""
 
-#: flyleaf/src/tree.rs:860
+#: flyleaf/src/tree.rs:915
+msgid "not a number; not saved"
+msgstr ""
+
+#: flyleaf/src/tree.rs:954
 msgid "not a date or time; not saved"
 msgstr ""
 
-#: flyleaf/src/tree.rs:1165 flyleaf/src/tree.rs:1285
-msgid "name taken"
-msgstr ""
-
-#: flyleaf/src/tree.rs:1232
+#: flyleaf/src/tree.rs:1122 flyleaf/src/tree.rs:1230
 msgid "Remove this key"
 msgstr ""
 
-#: flyleaf/src/tree.rs:1256
+#: flyleaf/src/tree.rs:1269 flyleaf/src/tree.rs:1389
+msgid "name taken"
+msgstr ""
+
+#: flyleaf/src/tree.rs:1360 flyleaf/src/tree.rs:1618
 msgid "add a key"
 msgstr ""

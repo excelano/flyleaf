@@ -20,12 +20,6 @@ inline table written across lines. Someone verifying that the editor does what
 its listing says should open this one: every renderer it claims is on the
 screen at once.
 
-`every-kind.toml` carries no `nan`, and no float the editor draws as a
-different number from the one in the file, because the float field changes
-both on open and a specimen sheet that opens already marked edited
-demonstrates the opposite of what it is for. Issue #10 tracks the float field;
-they go back into the file when it is fixed.
-
 `cargo-manifest.toml` and `pyproject.toml` are the two files a developer
 actually opens, and they are here so that the set is not all specimen. They
 describe projects that do not exist.

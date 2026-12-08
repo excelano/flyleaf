@@ -32,6 +32,7 @@ fractional = 1_234.5   # underscores are the writer's in a float too
 exponent = 6.022e23    # written in exponent notation, and stays in it
 small = -0.001
 infinite = inf         # inf, +inf and -inf are all floats
+not_a_number = nan     # and so is nan, which opens as nan
 
 # --------------------------------------------------------------- booleans --
 

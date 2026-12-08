@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: flyleaf\n"
 "Report-Msgid-Bugs-To: https://github.com/excelano/flyleaf/issues\n"
-"POT-Creation-Date: 2026-09-09 09:14-0500\n"
+"POT-Creation-Date: 2026-12-08 13:43-0600\n"
 "PO-Revision-Date: 2026-09-09 09:06-0500\n"
 "Last-Translator: David M. Anderson <david.anderson@excelano.com>\n"
 "Language-Team: German\n"
@@ -124,86 +124,90 @@ msgid "Open a file, or start with one: flyleaf path/to/file.toml"
 msgstr ""
 "Eine Datei öffnen, oder mit einer beginnen: flyleaf pfad/zur/datei.toml"
 
-#: flyleaf/src/tree.rs:227
+#: flyleaf/src/tree.rs:300 flyleaf/src/tree.rs:1619
 msgid "add a comment at the end"
 msgstr "einen Kommentar am Ende hinzufügen"
 
-#: flyleaf/src/tree.rs:253
+#: flyleaf/src/tree.rs:326
 msgid "text"
 msgstr "Text"
 
-#: flyleaf/src/tree.rs:254
+#: flyleaf/src/tree.rs:327
 msgid "integer"
 msgstr "Ganzzahl"
 
-#: flyleaf/src/tree.rs:255
+#: flyleaf/src/tree.rs:328
 msgid "float"
 msgstr "Kommazahl"
 
-#: flyleaf/src/tree.rs:256
+#: flyleaf/src/tree.rs:329
 msgid "boolean"
 msgstr "Wahrheitswert"
 
-#: flyleaf/src/tree.rs:257
+#: flyleaf/src/tree.rs:330
 msgid "offset date-time"
 msgstr "Zeit mit Zone"
 
-#: flyleaf/src/tree.rs:258
+#: flyleaf/src/tree.rs:331
 msgid "local date-time"
 msgstr "Datum und Zeit"
 
-#: flyleaf/src/tree.rs:259
+#: flyleaf/src/tree.rs:332
 msgid "local date"
 msgstr "Datum"
 
-#: flyleaf/src/tree.rs:260
+#: flyleaf/src/tree.rs:333
 msgid "local time"
 msgstr "Zeit"
 
-#: flyleaf/src/tree.rs:261 flyleaf/src/tree.rs:399 flyleaf/src/tree.rs:511
+#: flyleaf/src/tree.rs:334 flyleaf/src/tree.rs:474 flyleaf/src/tree.rs:591
 msgid "array"
 msgstr "Liste"
 
-#: flyleaf/src/tree.rs:262 flyleaf/src/tree.rs:393 flyleaf/src/tree.rs:505
+#: flyleaf/src/tree.rs:335 flyleaf/src/tree.rs:468 flyleaf/src/tree.rs:585
 msgid "inline table"
 msgstr "Inline-Tabelle"
 
-#: flyleaf/src/tree.rs:263 flyleaf/src/tree.rs:316
+#: flyleaf/src/tree.rs:336 flyleaf/src/tree.rs:391
 msgid "table"
 msgstr "Tabelle"
 
-#: flyleaf/src/tree.rs:335
+#: flyleaf/src/tree.rs:410
 msgid "array of tables"
 msgstr "Liste von Tabellen"
 
-#: flyleaf/src/tree.rs:458 flyleaf/src/tree.rs:1278
+#: flyleaf/src/tree.rs:534 flyleaf/src/tree.rs:1382 flyleaf/src/tree.rs:1617
 msgid "Add"
 msgstr "Hinzufügen"
 
-#: flyleaf/src/tree.rs:495
+#: flyleaf/src/tree.rs:576
 msgid "Remove this element"
 msgstr "Dieses Element entfernen"
 
-#: flyleaf/src/tree.rs:773
+#: flyleaf/src/tree.rs:855
 msgid "Add comment above"
 msgstr "Kommentar darüber hinzufügen"
 
-#: flyleaf/src/tree.rs:777
+#: flyleaf/src/tree.rs:859
 msgid "Add comment beside"
 msgstr "Kommentar daneben hinzufügen"
 
-#: flyleaf/src/tree.rs:860
+#: flyleaf/src/tree.rs:915
+msgid "not a number; not saved"
+msgstr "keine Zahl; nicht gespeichert"
+
+#: flyleaf/src/tree.rs:954
 msgid "not a date or time; not saved"
 msgstr "kein Datum und keine Zeit; nicht gespeichert"
 
-#: flyleaf/src/tree.rs:1165 flyleaf/src/tree.rs:1285
-msgid "name taken"
-msgstr "Name vergeben"
-
-#: flyleaf/src/tree.rs:1232
+#: flyleaf/src/tree.rs:1122 flyleaf/src/tree.rs:1230
 msgid "Remove this key"
 msgstr "Diesen Schlüssel entfernen"
 
-#: flyleaf/src/tree.rs:1256
+#: flyleaf/src/tree.rs:1269 flyleaf/src/tree.rs:1389
+msgid "name taken"
+msgstr "Name vergeben"
+
+#: flyleaf/src/tree.rs:1360 flyleaf/src/tree.rs:1618
 msgid "add a key"
 msgstr "neuer Schlüssel"
