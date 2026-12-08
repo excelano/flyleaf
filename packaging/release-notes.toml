@@ -11,23 +11,21 @@
 # AppStream entry take commit subjects.
 
 
-version = "0.2.8"
+version = "0.2.9"
 
 [locales."de-de"]
 whats-new = """
-Am Editor ändert sich nichts. Anwendungen, die den Baum einbetten, um ein \
-Dokument nur zu zeigen, bekommen die schreibgeschützte Regel jetzt vom \
-Baum selbst, statt sie jede für sich zu schreiben. Unter Linux folgt das \
-Fenster der Hell-Dunkel-Einstellung des Desktops wie bisher; der Teil, der \
-das tut, ist nun ein eigenes Paket, das auch die anderen Anwendungen von \
-Excelano verwenden.
+Eine Gleitkommazahl öffnet sich jetzt so, wie sie geschrieben steht. Aus nan \
+wird nicht mehr inf, Unterstriche und Exponent bleiben erhalten, bis Sie die \
+Zahl bearbeiten, und eine Datei gilt beim Öffnen nicht mehr als geändert. \
+Bearbeitet wird eine Gleitkommazahl als Text: Jede Zahl, die TOML annimmt, \
+ist erlaubt, und eine ganze Zahl wird als Gleitkommazahl gespeichert.
 """
 
 [locales."en-us"]
 whats-new = """
-Nothing in the editor changes. Applications which embed the tree to show a \
-document rather than edit one now get the read-only rule from the tree \
-itself instead of each writing its own. On Linux the window follows the \
-desktop's light and dark setting as before; the part that does so is now a \
-crate of its own, shared with Excelano's other applications.
+A float now opens as it is written. A nan no longer becomes inf, underscores \
+and an exponent stay until you edit the number, and opening a file no longer \
+marks it edited. A float is edited as text: any number TOML accepts can be \
+typed, and a whole number is saved as a float.
 """
