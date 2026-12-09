@@ -1,3 +1,9 @@
+flyleaf (0.2.10) unstable; urgency=medium
+
+  * Name the MSIX Flyleaf-<version>-x64.msix, after its package identity, which is the name ship-winstore submits
+
+ -- David M. Anderson <david.anderson@excelano.com>  Tue, 08 Dec 2026 19:07:14 -0600
+
 flyleaf (0.2.9) unstable; urgency=medium
 
   * A float opens as it is written, so nan stays nan and the file is not marked edited
