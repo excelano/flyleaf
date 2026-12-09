@@ -433,7 +433,7 @@ if ($split) {
 
 # --- the package ------------------------------------------------------------
 
-$package = Join-Path $OutDir "TommyFlyleaf-$version-x64.msix"
+$package = Join-Path $OutDir "Flyleaf-$version-x64.msix"
 & $makeappx pack /d $stage /p $package /o
 if ($LASTEXITCODE -ne 0) { Refuse "makeappx pack failed ($LASTEXITCODE)" }
 
