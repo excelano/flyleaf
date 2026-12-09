@@ -11,7 +11,7 @@
 # AppStream entry take commit subjects.
 
 
-version = "0.2.9"
+version = "0.2.10"
 
 [locales."de-de"]
 whats-new = """
