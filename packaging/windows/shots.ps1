@@ -67,9 +67,10 @@ $STAGED_NAME = if ($Lang -eq 'de') { 'auftragszettel.toml' } else { 'job-ticket.
 $STAGED = Join-Path ([System.IO.Path]::GetTempPath()) $STAGED_NAME
 Copy-Item -Force $FILE $STAGED
 
-# What the recipes type, per language, matching `packaging/macos/shots.sh`: a new
-# title, and a new comment beside it.
-$TYPED = if ($Lang -eq 'de') { 'Auftragszettel — Neubindung' } else { 'Job ticket — rebind' }
+# What the recipes type, per language: a new title, and a new comment beside it.
+# ASCII only, because Windows PowerShell reads this file as Windows-1252 and a
+# dash outside ASCII is typed into the window as three wrong characters.
+$TYPED = if ($Lang -eq 'de') { 'Auftragszettel: Neubindung' } else { 'Job ticket: rebind' }
 $COMMENT = if ($Lang -eq 'de') { 'wird oben auf dem Zettel gedruckt' } else { 'printed at the head of the ticket' }
 
 # The controls, read off a 1366x768 frame of the window at rest. Both sample
