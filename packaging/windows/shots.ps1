@@ -1,4 +1,4 @@
-# The Microsoft Store screenshot, as a recipe rather than as prose.
+# The Microsoft Store screenshots, as recipes rather than as prose.
 #
 # `take-shots.ps1` beside this takes a set given the recipes for it, and
 # `screenshot.ps1` under that is the driver and knows nothing about Tommy
@@ -67,6 +67,18 @@ $STAGED_NAME = if ($Lang -eq 'de') { 'auftragszettel.toml' } else { 'job-ticket.
 $STAGED = Join-Path ([System.IO.Path]::GetTempPath()) $STAGED_NAME
 Copy-Item -Force $FILE $STAGED
 
+# What the recipes type, per language, matching `packaging/macos/shots.sh`: a new
+# title, and a new comment beside it.
+$TYPED = if ($Lang -eq 'de') { 'Auftragszettel — Neubindung' } else { 'Job ticket — rebind' }
+$COMMENT = if ($Lang -eq 'de') { 'wird oben auf dem Zettel gedruckt' } else { 'printed at the head of the ticket' }
+
+# The controls, read off a 1366x768 frame of the window at rest. Both sample
+# files put the same keys in the same rows, so one set of points serves both
+# languages.
+$TITLE_VALUE = '360,159'
+$TITLE_COMMENT = '660,159'
+$KIND_PICKER = '275,399'
+
 # The process the window belongs to, which the driver stops first so the frame
 # holds this run's window and not a previous one's.
 $PROCESS = 'flyleaf'
@@ -75,13 +87,40 @@ $PROCESS = 'flyleaf'
 # and it is retaken when the interface changes.
 if (-not $OutDir) { $OutDir = Join-Path $root 'dist\store' }
 
+# --- the desktop's theme ----------------------------------------------------
+
+# The application follows the system theme, which it reads at startup and no
+# click reaches, so it is set before each launch and read back: a theme that
+# did not take gives a frame identical to its pair.
+$PERSONALIZE = 'HKCU:\Software\Microsoft\Windows\CurrentVersion\Themes\Personalize'
+
+function Set-Theme([string] $which) {
+    $light = if ($which -eq 'light') { 1 } else { 0 }
+    New-Item -Path $PERSONALIZE -Force | Out-Null
+    Set-ItemProperty -Path $PERSONALIZE -Name AppsUseLightTheme -Value $light -Type DWord
+    $got = (Get-ItemProperty -Path $PERSONALIZE -Name AppsUseLightTheme).AppsUseLightTheme
+    if ($got -ne $light) {
+        Write-Error "shots.ps1: asked for the $which theme and the registry reads $got"
+    }
+    Write-Host "  desktop set to $which"
+}
+
 # --- the shots --------------------------------------------------------------
 
+# An edit under way in every frame, because a window at rest reads as a viewer
+# and the listing sells an editor. Light leads, since a fresh Windows runs apps
+# light and the product page shows the first picture largest.
 function Get-Shots {
-    # The window on the sample file, and no actions in it. This application
-    # shows a file and does not edit it, so an interface at rest is what it
-    # does rather than a frame of a viewer standing in for an editor.
-    Shot '01-window' @()
+    $editValue = @("click $TITLE_VALUE", 'key ctrl+a', "type $TYPED")
+    $editComment = @("click $TITLE_COMMENT", 'key ctrl+a', "type $COMMENT", 'key return')
+    $pickKind = @("click $KIND_PICKER")
+
+    Shot '01-editing-a-value' $editValue -Before { Set-Theme 'light' }
+    Shot '02-editing-a-comment' $editComment -Before { Set-Theme 'light' }
+    Shot '03-the-kind-picker' $pickKind -Before { Set-Theme 'light' }
+    Shot '04-editing-a-value-dark' $editValue -Before { Set-Theme 'dark' }
+    Shot '05-editing-a-comment-dark' $editComment -Before { Set-Theme 'dark' }
+    Shot '06-the-kind-picker-dark' $pickKind -Before { Set-Theme 'dark' }
 }
 
 Take-Shots -Launch @('shell', $STAGED) -Process $PROCESS `
