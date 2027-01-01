@@ -1,3 +1,9 @@
+flyleaf (0.2.11) unstable; urgency=medium
+
+  * --help and --version answer on the command line
+
+ -- David M. Anderson <david.anderson@excelano.com>  Fri, 01 Jan 2027 12:56:08 -0600
+
 flyleaf (0.2.10) unstable; urgency=medium
 
   * Name the MSIX Flyleaf-<version>-x64.msix, after its package identity, which is the name ship-winstore submits
