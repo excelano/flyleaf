@@ -25,6 +25,8 @@
 #![warn(missing_docs, clippy::pedantic)]
 #![cfg_attr(windows, windows_subsystem = "windows")]
 
+#[cfg(not(target_arch = "wasm32"))]
+mod command_line;
 // The one exception to `deny(unsafe_code)` above. Nothing else in this crate
 // is permitted it, and a second module wanting the allow is a decision.
 #[cfg(target_os = "macos")]
@@ -854,11 +856,12 @@ fn follow_the_platform(tag: Option<String>) {
 
 #[cfg(not(target_arch = "wasm32"))]
 fn main() -> eframe::Result {
+    command_line::answer();
     // Before the window, and before the file named on the command line is read
     // and possibly refused in a sentence somebody has to read.
     follow_the_platform(potext::preferred());
 
-    let shown = shown(std::env::args_os().nth(1).map(PathBuf::from));
+    let shown = shown(command_line::documents().next());
     let viewport = egui::ViewportBuilder::default()
         .with_title(title(&shown))
         .with_app_id(APP_ID)

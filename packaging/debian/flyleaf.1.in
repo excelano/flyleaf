@@ -30,10 +30,16 @@ manager rather than from a shell. The package registers the desktop entry
 that makes that work, so a .toml file opens on a double\-click once the
 application is chosen for it.
 .SH OPTIONS
-There are none.
+.TP
+.B \-h ", " \-\-help
+Print a summary and open no window.
+.TP
+.B \-V ", " \-\-version
+Print the version and open no window.
+.PP
 .B flyleaf
 is a window rather than a command\-line interface, and it takes one optional
-positional argument and nothing else.
+positional argument.
 .SH ARGUMENTS
 .TP
 .I file
