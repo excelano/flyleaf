@@ -11,21 +11,14 @@
 # AppStream entry take commit subjects.
 
 
-version = "0.2.10"
+version = "0.2.11"
 
 [locales."de-de"]
 whats-new = """
-Eine Gleitkommazahl öffnet sich jetzt so, wie sie geschrieben steht. Aus nan \
-wird nicht mehr inf, Unterstriche und Exponent bleiben erhalten, bis Sie die \
-Zahl bearbeiten, und eine Datei gilt beim Öffnen nicht mehr als geändert. \
-Bearbeitet wird eine Gleitkommazahl als Text: Jede Zahl, die TOML annimmt, \
-ist erlaubt, und eine ganze Zahl wird als Gleitkommazahl gespeichert.
+Eine Wartungsversion. An Aussehen und Bedienung der App ändert sich nichts.
 """
 
 [locales."en-us"]
 whats-new = """
-A float now opens as it is written. A nan no longer becomes inf, underscores \
-and an exponent stay until you edit the number, and opening a file no longer \
-marks it edited. A float is edited as text: any number TOML accepts can be \
-typed, and a whole number is saved as a float.
+A maintenance release. Nothing changes in how the app looks or works.
 """
